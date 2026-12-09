@@ -1,7 +1,11 @@
 import dts from 'rollup-plugin-dts'
 import esbuild from 'rollup-plugin-esbuild'
 
-import packageJson from './package.json' assert { type: 'json' }
+import { readFileSync } from 'node:fs'
+
+// Node 22 and later reject `import ... assert { type: 'json' }`, and TypeScript 5.1 can't parse the newer
+// `with` form. npm runs the build from the package root, so read package.json from there.
+const packageJson = JSON.parse(readFileSync('./package.json', 'utf8'))
 
 const name = packageJson.main.replace(/\.js$/, '')
 
