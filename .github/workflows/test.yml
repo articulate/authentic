@@ -17,6 +17,7 @@ jobs:
         node-version:
           - lts/hydrogen # 18
           - lts/iron # 20
+          - lts/krypton # 24
           - current
 
     steps:
